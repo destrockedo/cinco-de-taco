@@ -1,5 +1,7 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.menu.ChipsAndSalsa;
+import com.pluralsight.menu.Drink;
 import com.pluralsight.menu.Taco;
 import com.pluralsight.order.Order;
 import com.pluralsight.toppings.Cheese;
@@ -50,7 +52,7 @@ public class UserInterface {
         while (running) {
             System.out.println("  \u001B[32m1) Add Taco       \u001B[32m2) Add Drink\u001B[0m");
             System.out.println("  \u001B[32m3) Add Chips & Salsa       \u001B[32m4) Checkout\u001B[0m");
-            System.out.println("  \u001B[31m5) Cancel Order\u001B[0m");
+            System.out.println("  \u001B[31m0) Cancel Order\u001B[0m");
 
             String input = scan.nextLine().trim();
 
@@ -59,7 +61,7 @@ public class UserInterface {
                 case "2" -> addDrink(scanner);
                 case "3" -> addChipsAndSalsa(scanner);
                 case "4" -> checkout();
-                case "5" -> running = false;
+                case "0" -> running = false;
                 default -> System.out.println("Invalid option");
             }
         }
@@ -108,7 +110,48 @@ public class UserInterface {
             }
         }
     }
-    public void addDrink (Scanner scanner);
+
+    public void addDrink(Scanner scanner) {
+        while (true) {
+            try {
+
+                System.out.println("What Shell Would your prefer?");
+                String flavor = scanner.nextLine();
+                System.out.println("What size Taco would you like?");
+                String size = scanner.nextLine();
+
+                Drink drink = new Drink("", size, flavor);
+
+                order.addItem(drink);
+                break;
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
+    }
+   public void addChipsAndSalsa(Scanner scanner){
+       while (true) {
+           try {
+
+               System.out.println("What Salsa Would you like with your chips? (Mild, Medium, Hot)");
+               String salsaType = scanner.nextLine();
+               if (salsaType.equalsIgnoreCase("mild")){
+                   salsaType = "Mild";
+               }
+               else if (salsaType.equalsIgnoreCase("medium")){salsaType = "Medium";}
+               else if (salsaType.equalsIgnoreCase("Hot")){salsaType = "Hot";}
+               else{System.out.println("NO");}
+
+               ChipsAndSalsa chipsandsalsa = new ChipsAndSalsa("", salsaType);
+
+               order.addItem(chipsandsalsa);
+               break;
+           } catch (Exception e) {
+               System.out.println("Error: " + e.getMessage());
+           }
+       }
+   }
+    public void checkout(){}
 }
 
 

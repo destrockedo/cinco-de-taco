@@ -1,7 +1,13 @@
 package com.pluralsight.ui;
 
+import com.pluralsight.menu.Taco;
 import com.pluralsight.order.Order;
+import com.pluralsight.toppings.Cheese;
+import com.pluralsight.toppings.Meat;
+import com.pluralsight.toppings.RegularTopping;
+import com.pluralsight.toppings.Topping;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -25,8 +31,10 @@ public class UserInterface {
             String input = scanner.nextLine().trim();
 
             switch (input.toUpperCase()) {
-                case "1" -> newOrder();
-                        orderScreen(scanner);
+                case "1" -> {
+                    newOrder();
+                    orderScreen();
+                }
                 case "2" -> running = false;
                 default -> System.out.println("Invalid option");
             }
@@ -34,8 +42,8 @@ public class UserInterface {
         }
     }
 
-    public void orderScreen(){
-        System.out.println(Order);
+    public void orderScreen() {
+        System.out.println(order);
         Scanner scan = new Scanner(System.in);
         boolean running = true;
 
@@ -50,15 +58,57 @@ public class UserInterface {
                 case "1" -> addTaco(scanner);
                 case "2" -> addDrink(scanner);
                 case "3" -> addChipsAndSalsa(scanner);
-                case "4" -> checkout;
+                case "4" -> checkout();
                 case "5" -> running = false;
                 default -> System.out.println("Invalid option");
             }
         }
     }
-    public void addTaco(Scanner scanner){
-    order.addItem.(Taco)
-    }
 
+    public void addTaco(Scanner scanner) {
+        //order.addItem.(Taco)
+        while (true) {
+            try {
+
+                System.out.println("What Shell Would your prefer?");
+                String shell = scanner.nextLine();
+                System.out.println("What size Taco would you like?");
+                String size = scanner.nextLine();
+                System.out.println("What Meat will you be getting?");
+                String meat = scanner.nextLine();
+                System.out.println("Would you like extra Meat with that? (yes/no)");
+                //nextLine can be used because eqauls returns boolean if yes = yes makes extra meat true
+                boolean extraMeat = scanner.nextLine().equalsIgnoreCase("yes");
+                System.out.println("What Cheese will you be getting?");
+                String cheese = scanner.nextLine();
+                System.out.println("Would you like extra  Cheese with that? (yes/no)");
+                boolean extraCheese = scanner.nextLine().equalsIgnoreCase("yes");
+                System.out.println("Would you like you taco with salsa and queso? (yes/no)");
+                boolean salseque = scanner.nextLine().equalsIgnoreCase("yes");
+                //Creates Taco and adds extra meat and cheese to it
+                Taco taco = new Taco("Taco", size, shell, salseque);
+                taco.addTopping(new Meat(meat, extraMeat));
+                taco.addTopping(new Cheese(cheese, extraCheese));
+
+                while (true) {
+                    System.out.println("And what toppings would you like with that?");
+                    String topping = scanner.nextLine().trim();
+
+                    if (topping.equalsIgnoreCase("done")) {
+                        break;
+                    }
+                    //creates new regular topping every loop and adds it to taco
+                    taco.addTopping(new RegularTopping(topping));
+                }
+                order.addItem(taco);
+                break;
+
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
+    }
+    public void addDrink (Scanner scanner);
+}
 
 

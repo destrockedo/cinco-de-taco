@@ -1,5 +1,7 @@
 package com.pluralsight.menu;
 
+import com.pluralsight.toppings.Topping;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;

@@ -74,8 +74,17 @@ public class UserInterface {
         while (true) {
             try {
 
-                System.out.println("What Shell Would your prefer?");
-                String shell = scanner.nextLine();
+                //Taco Shell Selection
+                List<String> shells = List.of("corn", "flour", "hard shell", "bowl");
+                while (true) {
+                    System.out.println("What Shell Would your prefer? Options: " + shells);
+                    String shell = scanner.nextLine();
+                    if (shells.contains(shell.toLowerCase())) {
+                        break;
+                    } else {
+                        System.out.println("Your options are: " + shells);
+                    }
+                }
 
 
                 //Size of Taco selection
@@ -131,39 +140,44 @@ public class UserInterface {
                     //Stores list of Cheese as Strings
                     //Cheese Selection
                     List<String> cheeses = List.of("queso fresco", "oaxaca", "cotija", "cheddar");
-                    String cheese
+                    String cheese;
                     while (true) {
-                        System.out.println("What Cheese will you be getting?");
-                        System.out.println(meats);
-                        String cheese = scanner.nextLine();
+                        System.out.println("What Cheese will you be getting? If Not type (none)");
+                        System.out.println(cheeses);
+                        cheese = scanner.nextLine().trim();
                         if (cheeses.contains(cheese.toLowerCase())) {
+                            break;
+                        } else if (cheese.equalsIgnoreCase("none")) {
                             break;
                         } else {
                             System.out.println("Your options are: " + cheeses);
                         }
                     }
 
-                    String yns;
-                    while (true) {
-                        System.out.println("Would you like extra Meat with that? (Yes/No)");
-                        yns = scanner.nextLine();
-                        if (yns.equalsIgnoreCase("yes") || yns.equalsIgnoreCase("no")) {
+                    boolean extraCheese = false;
+                    if (!cheese.equalsIgnoreCase("none")) {
+                        String yns;
+                        while (true) {
+                            System.out.println("Would you like extra cheese with that? (Yes/No)");
+                            yns = scanner.nextLine().trim();
+                            if (yns.equalsIgnoreCase("yes") || yns.equalsIgnoreCase("no")) {
+                                break;
+                            } else {
+                                System.out.println("Options are (Yes/No)");
+                            }
+                        }
+                        //Checks if yn eqauls yes or no then return true or false
+                        extraCheese = yns.equalsIgnoreCase("yes");
+
+
+                        //Check for valid input otherwise it loops until correct
+                        if (size.equalsIgnoreCase("Single") ||
+                                size.equalsIgnoreCase("3-Taco") ||
+                                size.equalsIgnoreCase("Burrito")) {
                             break;
                         } else {
-                            System.out.println("Options are (Yes/No)");
+                            System.out.println("Invalid size. Options are (Single/3-Taco/Burrito) Please try again.");
                         }
-                    }
-                    //Checks if yn eqauls yes or no then return true or false
-                    boolean extraCheese = yns.equalsIgnoreCase("yes");
-
-
-                    //Check for valid input otherwise it loops until correct
-                    if (size.equalsIgnoreCase("Single") ||
-                            size.equalsIgnoreCase("3-Taco") ||
-                            size.equalsIgnoreCase("Burrito")) {
-                        break;
-                    } else {
-                        System.out.println("Invalid size. Options are (Single/3-Taco/Burrito) Please try again.");
                     }
                 }
 

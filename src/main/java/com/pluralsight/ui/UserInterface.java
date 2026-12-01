@@ -74,8 +74,22 @@ public class UserInterface {
 
                 System.out.println("What Shell Would your prefer?");
                 String shell = scanner.nextLine();
-                System.out.println("What size Taco would you like?");
-                String size = scanner.nextLine();
+
+                String size;
+                while (true) {
+                    System.out.println("What size Taco would you like? (Single/3-Taco/Burrito)");
+                    size = scanner.nextLine().trim();
+
+                    //Check for valid input otherwise it loops until correct
+                    if (size.equalsIgnoreCase("Single") ||
+                            size.equalsIgnoreCase("3-Taco") ||
+                            size.equalsIgnoreCase("Burrito")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid size. Options are (Single/3-Taco/Burrito) Please try again.");
+                    }
+                }
+
                 System.out.println("What Meat will you be getting?");
                 String meat = scanner.nextLine();
                 System.out.println("Would you like extra Meat with that? (yes/no)");
@@ -106,7 +120,7 @@ public class UserInterface {
                 break;
 
             } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage());
+                System.out.println("404 Error: " + e.getMessage());
             }
         }
     }

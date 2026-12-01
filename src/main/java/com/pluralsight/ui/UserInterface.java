@@ -135,9 +135,7 @@ public class UserInterface {
 
                System.out.println("What Salsa Would you like with your chips? (Mild, Medium, Hot)");
                String salsaType = scanner.nextLine();
-               if (salsaType.equalsIgnoreCase("mild")){
-                   salsaType = "Mild";
-               }
+               if (salsaType.equalsIgnoreCase("mild")){salsaType = "Mild";}
                else if (salsaType.equalsIgnoreCase("medium")){salsaType = "Medium";}
                else if (salsaType.equalsIgnoreCase("Hot")){salsaType = "Hot";}
                else{System.out.println("NO");}

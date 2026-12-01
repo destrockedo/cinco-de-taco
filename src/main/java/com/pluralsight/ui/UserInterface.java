@@ -10,6 +10,7 @@ import com.pluralsight.toppings.RegularTopping;
 import com.pluralsight.toppings.Topping;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -69,12 +70,15 @@ public class UserInterface {
 
     public void addTaco(Scanner scanner) {
         //order.addItem.(Taco)
+
         while (true) {
             try {
 
                 System.out.println("What Shell Would your prefer?");
                 String shell = scanner.nextLine();
 
+
+                //Size of Taco selection
                 String size;
                 while (true) {
                     System.out.println("What size Taco would you like? (Single/3-Taco/Burrito)");
@@ -90,31 +94,68 @@ public class UserInterface {
                     }
                 }
 
-                System.out.println("What Meat will you be getting?");
-                String meat = scanner.nextLine();
-                System.out.println("Would you like extra Meat with that? (yes/no)");
-                //nextLine can be used because eqauls returns boolean if yes = yes makes extra meat true
-                boolean extraMeat = scanner.nextLine().equalsIgnoreCase("yes");
-
-
-                System.out.println("Would you like Cheese on your taco?");
-                System.out.println("Would you like extra  Cheese with that? (yes/no)");
-                boolean extraCheese = scanner.nextLine().equalsIgnoreCase("yes");
-
-
-                String cheese;
+                //Stores list of meats as Strings
+                //Meat Selection
+                List<String> meats = List.of("carne asada", "al pastor", "carnitas", "pollo", "chorizo", "pescado");
+                String meat;
                 while (true) {
-                    System.out.println("Would you like Cheese on your taco? (yes/no)");
-                    Scanner YcheeseN = scanner.nextLine().trim();
-
-                    if (YcheeseN.equalsIgnoreCase("yes") {
-                        System.out.println("What cheese would you like");
-                    }
-
-                    if (YcheeseN.equalsIgnoreCase("no") {
+                    System.out.println("What Meat will you be getting? If Not Type (none)");
+                    System.out.println(meats);
+                    meat = scanner.nextLine().trim();
+                    if (meats.contains(meat.toLowerCase())) {
                         break;
-
+                    } else if (meat.equalsIgnoreCase("none")) {
+                        break;
+                    } else {
+                        System.out.println("Your options are: " + meats);
                     }
+                }
+
+                boolean extraMeat = false;
+                //If meat does not equal none then run
+                if (!meat.equalsIgnoreCase("none")) {
+                    String yn;
+                    while (true) {
+                        System.out.println("Would you like extra Meat with that? (Yes/No)");
+                        yn = scanner.nextLine();
+                        if (yn.equalsIgnoreCase("yes") || yn.equalsIgnoreCase("no")) {
+                            break;
+                        } else {
+                            System.out.println("Options are (Yes/No)");
+                        }
+                    }
+                    //Checks if yn eqauls yes or no then return true or false
+                    extraMeat = yn.equalsIgnoreCase("yes");
+
+
+                    //Stores list of Cheese as Strings
+                    //Cheese Selection
+                    List<String> cheeses = List.of("queso fresco", "oaxaca", "cotija", "cheddar");
+                    String cheese
+                    while (true) {
+                        System.out.println("What Cheese will you be getting?");
+                        System.out.println(meats);
+                        String cheese = scanner.nextLine();
+                        if (cheeses.contains(cheese.toLowerCase())) {
+                            break;
+                        } else {
+                            System.out.println("Your options are: " + cheeses);
+                        }
+                    }
+
+                    String yns;
+                    while (true) {
+                        System.out.println("Would you like extra Meat with that? (Yes/No)");
+                        yns = scanner.nextLine();
+                        if (yns.equalsIgnoreCase("yes") || yns.equalsIgnoreCase("no")) {
+                            break;
+                        } else {
+                            System.out.println("Options are (Yes/No)");
+                        }
+                    }
+                    //Checks if yn eqauls yes or no then return true or false
+                    boolean extraCheese = yns.equalsIgnoreCase("yes");
+
 
                     //Check for valid input otherwise it loops until correct
                     if (size.equalsIgnoreCase("Single") ||
@@ -131,8 +172,9 @@ public class UserInterface {
                 boolean salseque = scanner.nextLine().equalsIgnoreCase("yes");
                 //Creates Taco and adds extra meat and cheese to it
                 Taco taco = new Taco("Taco", size, shell, salseque);
-                taco.addTopping(new Meat(meat, extraMeat));
+
                 taco.addTopping(new Cheese(cheese, extraCheese));
+                taco.addTopping(new Meat(meat, extraMeat));
 
                 while (true) {
                     System.out.println("And what toppings would you like with that?");

@@ -76,9 +76,10 @@ public class UserInterface {
 
                 //Taco Shell Selection
                 List<String> shells = List.of("corn", "flour", "hard shell", "bowl");
+                String shell;
                 while (true) {
                     System.out.println("What Shell Would your prefer? Options: " + shells);
-                    String shell = scanner.nextLine();
+                     shell = scanner.nextLine();
                     if (shells.contains(shell.toLowerCase())) {
                         break;
                     } else {
@@ -135,7 +136,7 @@ public class UserInterface {
                     }
                     //Checks if yn eqauls yes or no then return true or false
                     extraMeat = yn.equalsIgnoreCase("yes");
-
+                }
 
                     //Stores list of Cheese as Strings
                     //Cheese Selection
@@ -166,29 +167,36 @@ public class UserInterface {
                                 System.out.println("Options are (Yes/No)");
                             }
                         }
-                        //Checks if yn eqauls yes or no then return true or false
+                        //Checks if yns eqauls yes or no then return true or false
                         extraCheese = yns.equalsIgnoreCase("yes");
+                    }
 
 
-                        //Check for valid input otherwise it loops until correct
-                        if (size.equalsIgnoreCase("Single") ||
-                                size.equalsIgnoreCase("3-Taco") ||
-                                size.equalsIgnoreCase("Burrito")) {
-                            break;
-                        } else {
-                            System.out.println("Invalid size. Options are (Single/3-Taco/Burrito) Please try again.");
-                        }
+                //Salsa&Queso
+                String ynss;
+                boolean salseque;
+                while (true) {
+                    System.out.println("Would you like your taco with salsa and queso? (yes/no)");
+                    ynss = scanner.nextLine();
+                    if (ynss.equalsIgnoreCase("yes") || ynss.equalsIgnoreCase("no")) {
+                        break;
+                    } else {
+                        System.out.println("Options are (Yes/No)");
                     }
                 }
+                salseque = ynss.equalsIgnoreCase("yes");
 
 
-                System.out.println("Would you like you taco with salsa and queso? (yes/no)");
-                boolean salseque = scanner.nextLine().equalsIgnoreCase("yes");
-                //Creates Taco and adds extra meat and cheese to it
+                    //Creates Taco and adds extra meat and cheese to it
                 Taco taco = new Taco("Taco", size, shell, salseque);
 
-                taco.addTopping(new Cheese(cheese, extraCheese));
-                taco.addTopping(new Meat(meat, extraMeat));
+                if (!cheese.equalsIgnoreCase("none")) {
+                    taco.addTopping(new Cheese(cheese, extraCheese));
+                }
+
+                if (!meat.equalsIgnoreCase("none")) {
+                    taco.addTopping(new Meat(meat, extraMeat));
+                }
 
                 while (true) {
                     System.out.println("And what toppings would you like with that?");

@@ -47,7 +47,6 @@ public class UserInterface {
 
     public void orderScreen() {
         System.out.println(order);
-        Scanner scan = new Scanner(System.in);
         boolean running = true;
 
         while (running) {
@@ -55,14 +54,17 @@ public class UserInterface {
             System.out.println("  \u001B[32m3) Add Chips & Salsa       \u001B[32m4) Checkout\u001B[0m");
             System.out.println("  \u001B[31m0) Cancel Order\u001B[0m");
 
-            String input = scan.nextLine().trim();
+            String input = scanner.nextLine().trim();
 
-            switch (input.toUpperCase()) {
+            switch (input) {
                 case "1" -> addTaco(scanner);
                 case "2" -> addDrink(scanner);
                 case "3" -> addChipsAndSalsa(scanner);
                 case "4" -> checkout();
-                case "0" -> running = false;
+                case "0" -> {
+                    Cancel();
+                running = false;
+                }
                 default -> System.out.println("Invalid option");
             }
         }
@@ -79,7 +81,7 @@ public class UserInterface {
                 String shell;
                 while (true) {
                     System.out.println("What Shell Would your prefer? Options: " + shells);
-                     shell = scanner.nextLine();
+                    shell = scanner.nextLine();
                     if (shells.contains(shell.toLowerCase())) {
                         break;
                     } else {
@@ -138,38 +140,38 @@ public class UserInterface {
                     extraMeat = yn.equalsIgnoreCase("yes");
                 }
 
-                    //Stores list of Cheese as Strings
-                    //Cheese Selection
-                    List<String> cheeses = List.of("queso fresco", "oaxaca", "cotija", "cheddar");
-                    String cheese;
+                //Stores list of Cheese as Strings
+                //Cheese Selection
+                List<String> cheeses = List.of("queso fresco", "oaxaca", "cotija", "cheddar");
+                String cheese;
+                while (true) {
+                    System.out.println("What Cheese will you be getting? If Not type (none)");
+                    System.out.println(cheeses);
+                    cheese = scanner.nextLine().trim();
+                    if (cheeses.contains(cheese.toLowerCase())) {
+                        break;
+                    } else if (cheese.equalsIgnoreCase("none")) {
+                        break;
+                    } else {
+                        System.out.println("Your options are: " + cheeses);
+                    }
+                }
+
+                boolean extraCheese = false;
+                if (!cheese.equalsIgnoreCase("none")) {
+                    String yns;
                     while (true) {
-                        System.out.println("What Cheese will you be getting? If Not type (none)");
-                        System.out.println(cheeses);
-                        cheese = scanner.nextLine().trim();
-                        if (cheeses.contains(cheese.toLowerCase())) {
-                            break;
-                        } else if (cheese.equalsIgnoreCase("none")) {
+                        System.out.println("Would you like extra cheese with that? (Yes/No)");
+                        yns = scanner.nextLine().trim();
+                        if (yns.equalsIgnoreCase("yes") || yns.equalsIgnoreCase("no")) {
                             break;
                         } else {
-                            System.out.println("Your options are: " + cheeses);
+                            System.out.println("Options are (Yes/No)");
                         }
                     }
-
-                    boolean extraCheese = false;
-                    if (!cheese.equalsIgnoreCase("none")) {
-                        String yns;
-                        while (true) {
-                            System.out.println("Would you like extra cheese with that? (Yes/No)");
-                            yns = scanner.nextLine().trim();
-                            if (yns.equalsIgnoreCase("yes") || yns.equalsIgnoreCase("no")) {
-                                break;
-                            } else {
-                                System.out.println("Options are (Yes/No)");
-                            }
-                        }
-                        //Checks if yns eqauls yes or no then return true or false
-                        extraCheese = yns.equalsIgnoreCase("yes");
-                    }
+                    //Checks if yns eqauls yes or no then return true or false
+                    extraCheese = yns.equalsIgnoreCase("yes");
+                }
 
 
                 //Salsa&Queso
@@ -187,7 +189,7 @@ public class UserInterface {
                 salseque = ynss.equalsIgnoreCase("yes");
 
 
-                    //Creates Taco and adds extra meat and cheese to it
+                //Creates Taco and adds extra meat and cheese to it
                 Taco taco = new Taco("Taco", size, shell, salseque);
 
                 if (!cheese.equalsIgnoreCase("none")) {
@@ -218,15 +220,35 @@ public class UserInterface {
     }
 
     public void addDrink(Scanner scanner) {
+        List<String> drinks = List.of("cola", "lemonade", "iced tea", "water");
         while (true) {
             try {
 
-                System.out.println("What Shell Would your prefer?");
-                String flavor = scanner.nextLine();
-                System.out.println("What size Taco would you like?");
-                String size = scanner.nextLine();
 
-                Drink drink = new Drink("", size, flavor);
+                String name;
+                while (true) {
+                    System.out.println("What drink would you like? Options: " + drinks);
+                    name = scanner.nextLine().trim();
+                    if (drinks.contains(name.toLowerCase())) {
+                        break;
+                    } else {
+                        System.out.println("Your options are: " + drinks);
+                    }
+                }
+
+                String size;
+                while (true) {
+                    System.out.println("What Size drink would you like? (small/medium/large)");
+                    size = scanner.nextLine().trim();
+                    if (size.equalsIgnoreCase("small") ||
+                            size.equalsIgnoreCase("medium") ||
+                            size.equalsIgnoreCase("large")) {
+                        break;
+                    } else {
+                        System.out.println("Your options are (small/medium/large)?");
+                    }
+                }
+                Drink drink = new Drink(name, size);
 
                 order.addItem(drink);
                 break;
@@ -236,23 +258,29 @@ public class UserInterface {
         }
     }
 
+
     public void addChipsAndSalsa(Scanner scanner) {
+        String salsaType;
         while (true) {
             try {
-
-                System.out.println("What Salsa Would you like with your chips? (Mild, Medium, Hot)");
-                String salsaType = scanner.nextLine();
-                if (salsaType.equalsIgnoreCase("mild")) {
-                    salsaType = "Mild";
-                } else if (salsaType.equalsIgnoreCase("medium")) {
-                    salsaType = "Medium";
-                } else if (salsaType.equalsIgnoreCase("Hot")) {
-                    salsaType = "Hot";
-                } else {
-                    System.out.println("NO");
+                while (true) {
+                    System.out.println("What Salsa Would you like with your chips? (Mild, Medium, Hot)");
+                    salsaType = scanner.nextLine().trim();
+                    if (salsaType.equalsIgnoreCase("mild")) {
+                        salsaType = "Mild";
+                        break;
+                    } else if (salsaType.equalsIgnoreCase("medium")) {
+                        salsaType = "Medium";
+                        break;
+                    } else if (salsaType.equalsIgnoreCase("Hot")) {
+                        salsaType = "Hot";
+                        break;
+                    } else {
+                        System.out.println("Your options are (Mild, Medium, Hot)");
+                    }
                 }
 
-                ChipsAndSalsa chipsandsalsa = new ChipsAndSalsa("", salsaType);
+                ChipsAndSalsa chipsandsalsa = new ChipsAndSalsa("Chips & Salsa", salsaType);
 
                 order.addItem(chipsandsalsa);
                 break;
@@ -262,7 +290,38 @@ public class UserInterface {
         }
     }
 
+
     public void checkout() {
+        if (order.isEmpty()) {
+            System.out.println("Your order is empty!");
+            return;
+        } else {
+            System.out.println("Order Total: $" + order.getTotal());
+        }
+        while (true) {
+            System.out.println("  \u001B[32m1) Confirm       \u001B[31m2) Cancel\u001B[0m");
+            String input = scanner.nextLine().trim();
+            switch (input) {
+                case "1" -> {
+                    Confirm();
+                    return;
+                }
+                case "2" -> {
+                    Cancel();
+                    return;
+                }
+                default -> System.out.println("Not an option. Try again.");
+            }
+
+        }
+    }
+
+    public void Confirm() {
+        return ;
+    }
+    public void Cancel() {
+        order = new Order();
+        System.out.println("Order Has been canceled");
     }
 }
 

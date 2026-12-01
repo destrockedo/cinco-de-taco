@@ -4,12 +4,11 @@ import java.math.BigDecimal;
 
 public class Drink extends MenuItem {
     private String size;
-    private String flavor;
 
-    public Drink(String name, String size, String flavor) {
+
+    public Drink(String name, String size) {
         super(name);
         this.size = size;
-        this.flavor = flavor;
     }
 
     public String getSize() {
@@ -18,14 +17,6 @@ public class Drink extends MenuItem {
 
     public void setSize(String size) {
         this.size = size;
-    }
-
-    public String getFlavor() {
-        return flavor;
-    }
-
-    public void setFlavor(String flavor) {
-        this.flavor = flavor;
     }
 
     @Override

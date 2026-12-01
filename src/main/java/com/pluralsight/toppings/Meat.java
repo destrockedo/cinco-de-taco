@@ -9,6 +9,25 @@ public class Meat extends PremiumTopping {
 
     @Override
     public BigDecimal getPrice(String size) {
-        return null;
+        BigDecimal price = BigDecimal.ZERO;
+        if (size.equalsIgnoreCase("Single")) {
+            price = new BigDecimal("1.00");
+            if (isExtra()){
+                price = price.add(new BigDecimal("0.50"));
+            }
+        }
+        else if (size.equalsIgnoreCase("3-Taco")) {
+            price = new BigDecimal("2.00");
+            if (isExtra()){
+                price = price.add(new BigDecimal("1.00"));
+            }
+        }
+        else if (size.equalsIgnoreCase("Burrito")) {
+            price = new BigDecimal("3.00");
+            if (isExtra()){
+                price = price.add(new BigDecimal("1.50"));
+            }
+        }
+        return price;
     }
 }

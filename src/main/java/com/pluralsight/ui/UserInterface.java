@@ -95,10 +95,41 @@ public class UserInterface {
                 System.out.println("Would you like extra Meat with that? (yes/no)");
                 //nextLine can be used because eqauls returns boolean if yes = yes makes extra meat true
                 boolean extraMeat = scanner.nextLine().equalsIgnoreCase("yes");
-                System.out.println("What Cheese will you be getting?");
-                String cheese = scanner.nextLine();
+
+
+
+                System.out.println("Would you like Cheese on your taco?");
                 System.out.println("Would you like extra  Cheese with that? (yes/no)");
                 boolean extraCheese = scanner.nextLine().equalsIgnoreCase("yes");
+
+
+
+                String cheese;
+                while (true) {
+                    System.out.println("Would you like Cheese on your taco? (yes/no)");
+                    Scanner YcheeseN = scanner.nextLine().trim();
+
+                    if (YcheeseN.equalsIgnoreCase("yes"){
+                        System.out.println("What cheese would you like");
+                    }
+
+                    if (YcheeseN.equalsIgnoreCase("no"){
+                        break;
+
+                    }
+
+                    //Check for valid input otherwise it loops until correct
+                    if (size.equalsIgnoreCase("Single") ||
+                            size.equalsIgnoreCase("3-Taco") ||
+                            size.equalsIgnoreCase("Burrito")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid size. Options are (Single/3-Taco/Burrito) Please try again.");
+                    }
+                }
+
+
+
                 System.out.println("Would you like you taco with salsa and queso? (yes/no)");
                 boolean salseque = scanner.nextLine().equalsIgnoreCase("yes");
                 //Creates Taco and adds extra meat and cheese to it

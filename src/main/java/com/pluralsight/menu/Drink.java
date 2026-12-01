@@ -3,8 +3,8 @@ package com.pluralsight.menu;
 import java.math.BigDecimal;
 
 public class Drink extends MenuItem {
-  private String size;
-  private String flavor;
+    private String size;
+    private String flavor;
 
     public Drink(String name, String size, String flavor) {
         super(name);
@@ -34,12 +34,10 @@ public class Drink extends MenuItem {
         if (size.equalsIgnoreCase("small")) {
             price = new BigDecimal("2.00");
 
-        }
-        else if (size.equalsIgnoreCase("medium")) {
+        } else if (size.equalsIgnoreCase("medium")) {
             price = new BigDecimal("2.50");
 
-        }
-        else if (size.equalsIgnoreCase("large")) {
+        } else if (size.equalsIgnoreCase("large")) {
             price = new BigDecimal("3.00");
 
         }

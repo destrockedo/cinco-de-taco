@@ -16,7 +16,8 @@ public abstract class MenuItem {
     public void setName(String name) {
         this.name = name;
     }
-    public abstract  BigDecimal getPrice();
+
+    public abstract BigDecimal getPrice();
 
     @Override
     public String toString() {

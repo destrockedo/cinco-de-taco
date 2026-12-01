@@ -97,11 +97,9 @@ public class UserInterface {
                 boolean extraMeat = scanner.nextLine().equalsIgnoreCase("yes");
 
 
-
                 System.out.println("Would you like Cheese on your taco?");
                 System.out.println("Would you like extra  Cheese with that? (yes/no)");
                 boolean extraCheese = scanner.nextLine().equalsIgnoreCase("yes");
-
 
 
                 String cheese;
@@ -109,11 +107,11 @@ public class UserInterface {
                     System.out.println("Would you like Cheese on your taco? (yes/no)");
                     Scanner YcheeseN = scanner.nextLine().trim();
 
-                    if (YcheeseN.equalsIgnoreCase("yes"){
+                    if (YcheeseN.equalsIgnoreCase("yes") {
                         System.out.println("What cheese would you like");
                     }
 
-                    if (YcheeseN.equalsIgnoreCase("no"){
+                    if (YcheeseN.equalsIgnoreCase("no") {
                         break;
 
                     }
@@ -127,7 +125,6 @@ public class UserInterface {
                         System.out.println("Invalid size. Options are (Single/3-Taco/Burrito) Please try again.");
                     }
                 }
-
 
 
                 System.out.println("Would you like you taco with salsa and queso? (yes/no)");
@@ -174,27 +171,35 @@ public class UserInterface {
             }
         }
     }
-   public void addChipsAndSalsa(Scanner scanner){
-       while (true) {
-           try {
 
-               System.out.println("What Salsa Would you like with your chips? (Mild, Medium, Hot)");
-               String salsaType = scanner.nextLine();
-               if (salsaType.equalsIgnoreCase("mild")){salsaType = "Mild";}
-               else if (salsaType.equalsIgnoreCase("medium")){salsaType = "Medium";}
-               else if (salsaType.equalsIgnoreCase("Hot")){salsaType = "Hot";}
-               else{System.out.println("NO");}
+    public void addChipsAndSalsa(Scanner scanner) {
+        while (true) {
+            try {
 
-               ChipsAndSalsa chipsandsalsa = new ChipsAndSalsa("", salsaType);
+                System.out.println("What Salsa Would you like with your chips? (Mild, Medium, Hot)");
+                String salsaType = scanner.nextLine();
+                if (salsaType.equalsIgnoreCase("mild")) {
+                    salsaType = "Mild";
+                } else if (salsaType.equalsIgnoreCase("medium")) {
+                    salsaType = "Medium";
+                } else if (salsaType.equalsIgnoreCase("Hot")) {
+                    salsaType = "Hot";
+                } else {
+                    System.out.println("NO");
+                }
 
-               order.addItem(chipsandsalsa);
-               break;
-           } catch (Exception e) {
-               System.out.println("Error: " + e.getMessage());
-           }
-       }
-   }
-    public void checkout(){}
+                ChipsAndSalsa chipsandsalsa = new ChipsAndSalsa("", salsaType);
+
+                order.addItem(chipsandsalsa);
+                break;
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
+    }
+
+    public void checkout() {
+    }
 }
 
 

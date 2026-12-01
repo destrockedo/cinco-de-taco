@@ -12,16 +12,28 @@ public class Order {
     public Order() {
         this.orderedItems = new ArrayList<>();
     }
-    public void addItem(MenuItem item){
+
+    public List<MenuItem> getOrderedItems() {
+        return orderedItems;
+    }
+
+    public void addItem(MenuItem item) {
         orderedItems.add(item);
     }
-    public void removeItem(MenuItem item){
+
+    public void removeItem(MenuItem item) {
         orderedItems.remove(item);
     }
-    public BigDecimal getTotal(){
-        return null;
+
+    public BigDecimal getTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (MenuItem item : orderedItems) {
+            total = total.add(item.getPrice());
+        }
+        return total;
     }
-    public boolean isEmpty(){
-        return false;
+
+    public boolean isEmpty() {
+        return orderedItems.isEmpty();
     }
 }

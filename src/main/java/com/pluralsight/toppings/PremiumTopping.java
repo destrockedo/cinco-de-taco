@@ -11,7 +11,6 @@ public abstract class PremiumTopping extends Topping {
     }
 
 
-
     public boolean isExtra() {
         return extra;
     }

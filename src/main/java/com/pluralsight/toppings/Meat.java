@@ -12,19 +12,17 @@ public class Meat extends PremiumTopping {
         BigDecimal price = BigDecimal.ZERO;
         if (size.equalsIgnoreCase("Single")) {
             price = new BigDecimal("1.00");
-            if (isExtra()){
+            if (isExtra()) {
                 price = price.add(new BigDecimal("0.50"));
             }
-        }
-        else if (size.equalsIgnoreCase("3-Taco")) {
+        } else if (size.equalsIgnoreCase("3-Taco")) {
             price = new BigDecimal("2.00");
-            if (isExtra()){
+            if (isExtra()) {
                 price = price.add(new BigDecimal("1.00"));
             }
-        }
-        else if (size.equalsIgnoreCase("Burrito")) {
+        } else if (size.equalsIgnoreCase("Burrito")) {
             price = new BigDecimal("3.00");
-            if (isExtra()){
+            if (isExtra()) {
                 price = price.add(new BigDecimal("1.50"));
             }
         }

@@ -4,10 +4,7 @@ import com.pluralsight.menu.ChipsAndSalsa;
 import com.pluralsight.menu.Drink;
 import com.pluralsight.menu.Taco;
 import com.pluralsight.order.Order;
-import com.pluralsight.toppings.Cheese;
-import com.pluralsight.toppings.Meat;
-import com.pluralsight.toppings.RegularTopping;
-import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +38,7 @@ public class UserInterface {
                 case "2" -> running = false;
                 default -> System.out.println("Invalid option");
             }
-            scanner.close();
+
         }
     }
 
@@ -200,15 +197,42 @@ public class UserInterface {
                     taco.addTopping(new Meat(meat, extraMeat));
                 }
 
+                //Toppings
+                List<String> toppings = List.of("lettuce", "cilantro", "onions", "tomatoes","jalapenos","radishes","pico de gallo","guacamole","corn","lime wedges");
+                String topping;
                 while (true) {
-                    System.out.println("And what toppings would you like with that?");
-                    String topping = scanner.nextLine().trim();
+                    System.out.println("And what toppings would you like with that?" + toppings);
+                    System.out.println("Type (done) if finished. Type (none) if plain");
+                    topping = scanner.nextLine().trim();
 
-                    if (topping.equalsIgnoreCase("done")) {
+                    if (toppings.contains(topping.toLowerCase())) {
+                        //creates new regular topping every loop and adds it to taco
+                        taco.addTopping(new RegularTopping(topping));
+                    } else if (topping.equalsIgnoreCase("done") || (topping.equalsIgnoreCase("none"))) {
                         break;
+                    } else {
+                        System.out.println("Not an option. Options are: " + toppings);
                     }
-                    //creates new regular topping every loop and adds it to taco
-                    taco.addTopping(new RegularTopping(topping));
+
+                }
+
+                //Sauces
+                List<String> sauces = List.of("salsa verde", "salsa roja", "chipotle", "habanero","diablo");
+                String sauce;
+                while (true) {
+                    System.out.println("And what Sauces would you like with that?" + sauces);
+                    System.out.println("Type (done) if finished. Type (none) if plain");
+                    sauce = scanner.nextLine().trim();
+
+                    if (sauces.contains(sauce.toLowerCase())) {
+                        //creates new regular topping every loop and adds it to taco
+                        taco.addTopping(new Sauce(sauce));
+                    } else if (sauce.equalsIgnoreCase("done") || (sauce.equalsIgnoreCase("none"))) {
+                        break;
+                    } else {
+                        System.out.println("Not an option. Options are: " + sauces);
+                    }
+
                 }
                 order.addItem(taco);
                 break;
@@ -317,7 +341,11 @@ public class UserInterface {
     }
 
     public void Confirm() {
-        return ;
+        System.out.println("Order had been Confirmed");
+        System.out.println("Thank you for choosing Cinco de Taco!");
+        order = new Order();
+
+
     }
     public void Cancel() {
         order = new Order();

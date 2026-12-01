@@ -30,6 +30,19 @@ public class Drink extends MenuItem {
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        BigDecimal price = BigDecimal.ZERO;
+        if (size.equalsIgnoreCase("small")) {
+            price = new BigDecimal("2.00");
+
+        }
+        else if (size.equalsIgnoreCase("medium")) {
+            price = new BigDecimal("2.50");
+
+        }
+        else if (size.equalsIgnoreCase("large")) {
+            price = new BigDecimal("3.00");
+
+        }
+        return price;
     }
 }

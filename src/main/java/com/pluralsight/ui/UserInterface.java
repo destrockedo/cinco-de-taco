@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 
 import com.pluralsight.menu.ChipsAndSalsa;
 import com.pluralsight.menu.Drink;
+import com.pluralsight.menu.MenuItem;
 import com.pluralsight.menu.Taco;
 import com.pluralsight.order.Order;
 import com.pluralsight.toppings.*;
@@ -321,6 +322,11 @@ public class UserInterface {
             return;
         } else {
             System.out.println("Order Total: $" + order.getTotal());
+            //System.out.println(order.getOrderedItems());
+            //goes threw the list of ordered items from menu items and print each item one line at a time
+            for (MenuItem item : order.getOrderedItems()) {
+                System.out.println(item);
+            }
         }
         while (true) {
             System.out.println("  \u001B[32m1) Confirm       \u001B[31m2) Cancel\u001B[0m");

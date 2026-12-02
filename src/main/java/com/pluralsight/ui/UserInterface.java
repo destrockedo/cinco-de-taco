@@ -6,6 +6,7 @@ import com.pluralsight.menu.MenuItem;
 import com.pluralsight.menu.Taco;
 import com.pluralsight.order.Order;
 import com.pluralsight.toppings.*;
+import com.pluralsight.util.ReceiptFileManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -355,6 +356,7 @@ public class UserInterface {
     public void Confirm() {
         System.out.println("Order had been Confirmed");
         System.out.println("Thank you for choosing Cinco de Taco!");
+        saveRecipt();
         newOrder();
 
 

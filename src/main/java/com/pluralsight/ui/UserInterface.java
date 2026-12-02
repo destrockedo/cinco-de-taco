@@ -58,7 +58,13 @@ public class UserInterface {
                 case "1" -> addTaco(scanner);
                 case "2" -> addDrink(scanner);
                 case "3" -> addChipsAndSalsa(scanner);
-                case "4" -> checkout();
+                case "4" -> {
+                    //If Checkout return true leave order screen and return to display
+                    //If checkout returns false remain on order screen because running will still equal true
+                    if (checkout());{
+                        running = false;
+                    }
+                }
                 case "0" -> {
                     Cancel();
                 running = false;
@@ -316,14 +322,14 @@ public class UserInterface {
     }
 
 
-    public void checkout() {
+    public boolean checkout() {
         if (order.isEmpty()) {
             System.out.println("Your order is empty!");
-            return;
+            return false;
         } else {
             System.out.println("Order Total: $" + order.getTotal());
             //System.out.println(order.getOrderedItems());
-            //goes threw the list of ordered items from menu items and print each item one line at a time
+            //goes threw the list of ordered items from menu items and prints each item one line at a time
             for (MenuItem item : order.getOrderedItems()) {
                 System.out.println(item);
             }
@@ -334,11 +340,11 @@ public class UserInterface {
             switch (input) {
                 case "1" -> {
                     Confirm();
-                    return;
+                   return true;
                 }
                 case "2" -> {
                     Cancel();
-                    return;
+                    return true;
                 }
                 default -> System.out.println("Not an option. Try again.");
             }
@@ -349,13 +355,15 @@ public class UserInterface {
     public void Confirm() {
         System.out.println("Order had been Confirmed");
         System.out.println("Thank you for choosing Cinco de Taco!");
-        order = new Order();
+        newOrder();
+
 
 
     }
     public void Cancel() {
-        order = new Order();
+        newOrder();
         System.out.println("Order Has been canceled");
+
     }
 }
 

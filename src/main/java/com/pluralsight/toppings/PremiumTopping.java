@@ -22,5 +22,17 @@ public abstract class PremiumTopping extends Topping {
     @Override
     public abstract BigDecimal getPrice(String size);
 
-
+    @Override
+    public String toString() {
+        if (extra == true) {
+            return getName() + " | Extra";
+        } else {
+            return getName();
+        }
+    }
 }
+                /*"PremiumTopping{" +
+                "extra=" + extra +
+               '}';*/
+
+

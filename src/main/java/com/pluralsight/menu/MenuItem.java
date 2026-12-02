@@ -21,8 +21,9 @@ public abstract class MenuItem {
 
     @Override
     public String toString() {
-        return "MenuItem{" +
+        return name;
+                /*"MenuItem{" +
                 "name='" + name + '\'' +
-                '}';
+                '}';*/
     }
 }

@@ -23,4 +23,12 @@ public class ChipsAndSalsa extends MenuItem {
         BigDecimal price = new BigDecimal("1.50");
         return price;
     }
+
+    @Override
+    public String toString() {
+        return getName() + " | " + salsaType + " | $" + getPrice();
+                /*"ChipsAndSalsa{" +
+                "salsaType='" + salsaType + '\'' +
+                '}';*/
+    }
 }

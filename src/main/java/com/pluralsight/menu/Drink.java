@@ -34,4 +34,12 @@ public class Drink extends MenuItem {
         }
         return price;
     }
+
+    @Override
+    public String toString() {
+        return getName() + " | " + size + " | $" + getPrice();
+                /*"Drink{" +
+                "size='" + size + '\'' +
+                '}';*/
+    }
 }

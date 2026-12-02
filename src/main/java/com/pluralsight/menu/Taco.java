@@ -72,4 +72,15 @@ public class Taco extends MenuItem {
         }
         return price;
     }
+
+    @Override
+    public String toString() {
+        return getName() + " | " + size + " | " + shell + " | " + toppings + " | " + salsaAndQueso + " | $" + getPrice();
+                /*"Taco{" +
+                "size='" + size + '\'' +
+                ", shell='" + shell + '\'' +
+                ", toppings=" + toppings +
+                ", salsaAndQueso=" + salsaAndQueso +
+                '}';*/
+    }
 }

@@ -14,6 +14,7 @@ import java.util.Scanner;
 
 public class UserInterface {
     private Order order;
+    private ReceiptFileManager receiptFileManager = new ReceiptFileManager();
 
     public void newOrder() {
         order = new Order();
@@ -354,9 +355,9 @@ public class UserInterface {
     }
 
     public void Confirm() {
+        receiptFileManager.saveReceipt(order);
         System.out.println("Order had been Confirmed");
         System.out.println("Thank you for choosing Cinco de Taco!");
-        saveRecipt();
         newOrder();
 
 

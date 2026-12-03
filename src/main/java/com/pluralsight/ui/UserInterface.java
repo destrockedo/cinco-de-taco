@@ -5,6 +5,9 @@ import com.pluralsight.menu.Drink;
 import com.pluralsight.menu.MenuItem;
 import com.pluralsight.menu.Taco;
 import com.pluralsight.order.Order;
+import com.pluralsight.signature.ElGrandeTaco;
+import com.pluralsight.signature.SignatureTaco;
+import com.pluralsight.signature.classicTaco;
 import com.pluralsight.toppings.*;
 import com.pluralsight.util.ReceiptFileManager;
 
@@ -52,8 +55,8 @@ public class UserInterface {
 
         while (running) {
             System.out.println("  \u001B[32m1) Add Taco       \u001B[32m2) Add Drink\u001B[0m");
-            System.out.println("  \u001B[32m3) Add Chips & Salsa       \u001B[32m4) Checkout\u001B[0m");
-            System.out.println("  \u001B[31m0) Cancel Order\u001B[0m");
+            System.out.println("  \u001B[32m3) Add Chips & Salsa   \u001B[32m4) Checkout\u001B[0m");
+            System.out.println("  \u001B[32m5) Menu  \u001B[31m0) Cancel Order\u001B[0m");
 
             String input = scanner.nextLine().trim();
 
@@ -68,6 +71,7 @@ public class UserInterface {
                         running = false;
                     }
                 }
+                case "5" -> menu();
                 case "0" -> {
                     Cancel();
                 running = false;
@@ -373,6 +377,17 @@ public class UserInterface {
         System.out.println("Order Has been canceled");
 
     }
+    public void menu(){
+        System.out.println("What pre-made taco would you like? (classi");
+        String
+        Taco classic = new classicTaco();
+        order.addItem(classic);
+        Taco signature = new SignatureTaco();
+        order.addItem(signature);
+        Taco ElGrande = new ElGrandeTaco();
+        order.addItem(ElGrande);
+    }
+
 }
 
 

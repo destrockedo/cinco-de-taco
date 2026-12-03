@@ -75,6 +75,7 @@ public class UserInterface {
                     }
                 }
                 case "5" -> menu();
+                case "6" -> editOrder();
                 case "0" -> {
                     Cancel();
                 running = false;
@@ -342,12 +343,12 @@ public class UserInterface {
             System.out.println("|----------------------------|");
             return false;
         } else {
-            System.out.println("| Order Total: $" + order.getTotal() + "         |");
+            System.out.println("| Order Total: $" + order.getTotal() + "        |");
             System.out.println("|----------------------------|");
             //System.out.println(order.getOrderedItems());
             //goes threw the list of ordered items from menu items and prints each item one line at a time
             for (MenuItem item : order.getOrderedItems()) {
-                System.out.printf("| %-26s |%n", item);
+                System.out.printf("| %-18s $%6.2f |%n", item.getName(), item.getPrice());
             }
             System.out.println("|----------------------------|");
         }
@@ -357,14 +358,12 @@ public class UserInterface {
             switch (input) {
                 case "1" -> {return Confirm();}
 
-
                 case "2" -> {
                     Cancel();
                     return true;
                 }
                 default -> System.out.println("Not an option. Try again.");
             }
-
         }
     }
 
@@ -379,8 +378,6 @@ public class UserInterface {
             return false;
         }
     }
-
-
 
     public void Cancel() {
         newOrder();
@@ -414,7 +411,16 @@ public class UserInterface {
     public void customizeTaco(Taco taco){
 
     }
-
+    public void editOrder(){
+        if (order.isEmpty()){
+            System.out.println("No order to edit");
+            return;
+        } else {
+            System.out.println("Which item would you like to adjust?");
+            System.out.println(order);
+        }
     }
+
+}
 
 

@@ -17,7 +17,7 @@ public class ReceiptFileManager {
 
         //Makes FileName/Reciept Header teh current date/time
         System.out.println();
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(receiptName))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("receipts/" + receiptName))) {
 
             for (MenuItem item : order.getOrderedItems()) {
                 writer.write(item.toString());

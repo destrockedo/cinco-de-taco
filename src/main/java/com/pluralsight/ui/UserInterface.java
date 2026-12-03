@@ -8,6 +8,7 @@ import com.pluralsight.order.Order;
 import com.pluralsight.toppings.*;
 import com.pluralsight.util.ReceiptFileManager;
 
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -63,7 +64,7 @@ public class UserInterface {
                 case "4" -> {
                     //If Checkout return true leave order screen and return to display
                     //If checkout returns false remain on order screen because running will still equal true
-                    if (checkout());{
+                    if (checkout()){
                         running = false;
                     }
                 }
@@ -340,10 +341,9 @@ public class UserInterface {
             System.out.println("  \u001B[32m1) Confirm       \u001B[31m2) Cancel\u001B[0m");
             String input = scanner.nextLine().trim();
             switch (input) {
-                case "1" -> {
-                    Confirm();
-                   return true;
-                }
+                case "1" -> {return Confirm();}
+
+
                 case "2" -> {
                     Cancel();
                     return true;
@@ -354,15 +354,20 @@ public class UserInterface {
         }
     }
 
-    public void Confirm() {
-        receiptFileManager.saveReceipt(order);
-        System.out.println("Order had been Confirmed");
-        System.out.println("Thank you for choosing Cinco de Taco!");
-        newOrder();
-
-
-
+    public boolean Confirm() {
+        if (receiptFileManager.saveReceipt(order)) {
+            System.out.println("Order had been Confirmed");
+            System.out.println("Thank you for choosing Cinco de Taco!");
+            newOrder();
+            return true;
+        } else {
+            System.out.println("Receipt Not Saved");
+            return false;
+        }
     }
+
+
+
     public void Cancel() {
         newOrder();
         System.out.println("Order Has been canceled");

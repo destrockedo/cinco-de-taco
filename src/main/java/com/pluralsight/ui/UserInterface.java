@@ -50,13 +50,16 @@ public class UserInterface {
     }
 
     public void orderScreen() {
-        System.out.println(order);
+        if(order.isEmpty()){
+            System.out.println("");
+        } else {
+        System.out.println(order);}
         boolean running = true;
 
         while (running) {
-            System.out.println("  \u001B[32m1) Add Taco       \u001B[32m2) Add Drink\u001B[0m");
+            System.out.println("  \u001B[32m1) Add Taco            \u001B[32m2) Add Drink\u001B[0m");
             System.out.println("  \u001B[32m3) Add Chips & Salsa   \u001B[32m4) Checkout\u001B[0m");
-            System.out.println("  \u001B[32m5) Menu  \u001B[31m0) Cancel Order\u001B[0m");
+            System.out.println("  \u001B[32m5) Menu                \u001B[31m0) Cancel Order\u001B[0m");
 
             String input = scanner.nextLine().trim();
 
@@ -330,16 +333,23 @@ public class UserInterface {
 
 
     public boolean checkout() {
+        System.out.println("|----------------------------|");
+        System.out.println("|        CINCO DE TACO       |");
+        System.out.println("|----------------------------|");
+
         if (order.isEmpty()) {
             System.out.println("Your order is empty!");
+            System.out.println("|----------------------------|");
             return false;
         } else {
-            System.out.println("Order Total: $" + order.getTotal());
+            System.out.println("| Order Total: $" + order.getTotal() + "         |");
+            System.out.println("|----------------------------|");
             //System.out.println(order.getOrderedItems());
             //goes threw the list of ordered items from menu items and prints each item one line at a time
             for (MenuItem item : order.getOrderedItems()) {
-                System.out.println(item);
+                System.out.printf("| %-26s |%n", item);
             }
+            System.out.println("|----------------------------|");
         }
         while (true) {
             System.out.println("  \u001B[32m1) Confirm       \u001B[31m2) Cancel\u001B[0m");
@@ -401,6 +411,9 @@ public class UserInterface {
             }
         }
         }
+    public void customizeTaco(Taco taco){
+
+    }
 
     }
 

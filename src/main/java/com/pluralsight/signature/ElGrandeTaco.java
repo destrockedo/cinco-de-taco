@@ -9,11 +9,11 @@ import com.pluralsight.toppings.Sauce;
 public class ElGrandeTaco extends Taco {
 
     public ElGrandeTaco() {
-        super("Signature", "3-Taco", "corn", true);
+        super("ElGrandeTaco", "Burrito", "flour", true);
 
-        addTopping(new Cheese("cotija", false));
-        addTopping(new Meat("pollo", false));
-        addTopping(new RegularTopping("lettuce" + "cilantro" + "onions" + "tomatoes"));
-        addTopping(new Sauce("salsa roja"));
+        addTopping(new Cheese("cheddar", true));
+        addTopping(new Meat("al pastor", false));
+        addTopping(new RegularTopping("corn" + "onions" + "tomatoes"));
+        addTopping(new Sauce("chipotle"));
     }
 }

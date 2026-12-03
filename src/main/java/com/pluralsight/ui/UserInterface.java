@@ -377,17 +377,31 @@ public class UserInterface {
         System.out.println("Order Has been canceled");
 
     }
-    public void menu(){
-        System.out.println("What pre-made taco would you like? (classi");
-        String
-        Taco classic = new classicTaco();
-        order.addItem(classic);
-        Taco signature = new SignatureTaco();
-        order.addItem(signature);
-        Taco ElGrande = new ElGrandeTaco();
-        order.addItem(ElGrande);
-    }
+    public void menu() {
+        while (true) {
+            System.out.println("What pre-made taco would you like? (classic, signature, Elgrande)");
+            String taco = scanner.nextLine();
+            if (taco.equalsIgnoreCase("classic")) {
+                Taco classic = new classicTaco();
+                order.addItem(classic);
+                break;
+            }
+            else if (taco.equalsIgnoreCase("signature")) {
+                Taco signature = new SignatureTaco();
+                order.addItem(signature);
+                break;
 
-}
+            }
+            else if (taco.equalsIgnoreCase("elgrande")) {
+                Taco ElGrande = new ElGrandeTaco();
+                order.addItem(ElGrande);
+                break;
+            } else {
+                System.out.println("Options are: (classic, signature, Elgrande) ");
+            }
+        }
+        }
+
+    }
 
 

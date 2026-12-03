@@ -54,6 +54,10 @@ public class Taco extends MenuItem {
         this.salsaAndQueso = salsaAndQueso;
     }
 
+    public void removeTopping(Topping topping) {
+        toppings.remove(topping);
+    }
+
     @Override
     public BigDecimal getPrice() {
         BigDecimal price = BigDecimal.ZERO;

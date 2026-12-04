@@ -411,13 +411,46 @@ public class UserInterface {
     public void customizeTaco(Taco taco){
 
     }
-    public void editOrder(){
-        if (order.isEmpty()){
-            System.out.println("No order to edit");
+    public void editOrder() {
+        List<Taco> tacos = new ArrayList<>();
+
+        for (MenuItem item : order.getOrderedItems()) {
+            if (item instanceof Taco taco) {
+                tacos.add(taco);
+            }
+        }
+
+        if (tacos.isEmpty()) {
+            System.out.println("No tacos to edit.");
             return;
-        } else {
-            System.out.println("Which item would you like to adjust?");
-            System.out.println(order);
+        }
+
+        while (true) {
+            System.out.println("Which taco would you like to edit?");
+
+            for (int i = 0; i < tacos.size(); i++) {
+                System.out.println((i + 1) + ") " + tacos.get(i));
+            }
+
+            System.out.println("0) Return to order");
+
+            try {
+                int choice = Integer.parseInt(scanner.nextLine().trim());
+
+                if (choice == 0) {
+                    return;
+                }
+
+                if (choice >= 1 && choice <= tacos.size()) {
+                    Taco selectedTaco = tacos.get(choice - 1);
+                    customizeTaco(selectedTaco);
+                } else {
+                    System.out.println("Invalid option.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            }
         }
     }
 

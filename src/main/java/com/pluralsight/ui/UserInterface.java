@@ -59,7 +59,8 @@ public class UserInterface {
         while (running) {
             System.out.println("  \u001B[32m1) Add Taco            \u001B[32m2) Add Drink\u001B[0m");
             System.out.println("  \u001B[32m3) Add Chips & Salsa   \u001B[32m4) Checkout\u001B[0m");
-            System.out.println("  \u001B[32m5) Menu                \u001B[31m0) Cancel Order\u001B[0m");
+            System.out.println("  \u001B[32m5) Menu                \u001B[32m6) Edit Toppings\u001B[0m");
+            System.out.println("\u001B[31m0) Cancel Order\u001B[0m");
 
             String input = scanner.nextLine().trim();
 
@@ -204,7 +205,7 @@ public class UserInterface {
                 salseque = ynss.equalsIgnoreCase("yes");
 
 
-                //Creates Taco and adds extra meat and cheese to it
+                //Creates Taco and adds extra meat and cheese to it (Threw Polymorphism)
                 Taco taco = new Taco("Taco", size, shell, salseque);
 
                 if (!cheese.equalsIgnoreCase("none")) {
@@ -408,12 +409,61 @@ public class UserInterface {
             }
         }
         }
-    public void customizeTaco(Taco taco){
+    public void customizeTaco(Taco taco) {
+        while (true) {
+            //taking Whatever topping was selelected in editOrder
+            System.out.println("|----------------------------|");
+            System.out.println("Editing: " + taco.getName());
+            System.out.println("|----------------------------|");
 
+            List<Topping> toppings = taco.getToppings();
+
+            if (toppings.isEmpty()) {
+                System.out.println("This taco has no toppings.");
+                return;
+            }
+
+            //prints out all topping for selected taco
+            for (int i = 0; i < toppings.size(); i++) {
+                System.out.println((i + 1) + ") "
+                        + toppings.get(i).getName());
+            }
+
+            System.out.println("0) Finish editing");
+            System.out.println("Select a topping to remove:");
+
+            try {
+                int choice = scanner.nextInt();
+
+                if (choice == 0) {
+                    return;
+                }
+
+                //Goes threw list of that tacos toppings
+                if (choice >= 1 && choice <= toppings.size()) {
+                    Topping selectedTopping = toppings.get(choice - 1);
+
+                    //Removes toopings based on input
+                    taco.removeTopping(selectedTopping);
+
+                    System.out.println(selectedTopping.getName()
+                            + " has been removed.");
+
+                    System.out.println("Updated price: $" + taco.getPrice());
+
+                } else {
+                    System.out.println("Invalid option.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            }
+        }
     }
     public void editOrder() {
         List<Taco> tacos = new ArrayList<>();
 
+        //Checks threw all currently order items but only grabs tacos
         for (MenuItem item : order.getOrderedItems()) {
             if (item instanceof Taco taco) {
                 tacos.add(taco);
@@ -428,6 +478,7 @@ public class UserInterface {
         while (true) {
             System.out.println("Which taco would you like to edit?");
 
+            //prints all currently order tacos
             for (int i = 0; i < tacos.size(); i++) {
                 System.out.println((i + 1) + ") " + tacos.get(i));
             }
@@ -435,12 +486,14 @@ public class UserInterface {
             System.out.println("0) Return to order");
 
             try {
-                int choice = Integer.parseInt(scanner.nextLine().trim());
+                int choice = scanner.nextInt();
+                System.out.println();
 
                 if (choice == 0) {
                     return;
                 }
 
+                //If taco has 1 or more toppings and option of remove topping is an option (not greater than taco size)
                 if (choice >= 1 && choice <= tacos.size()) {
                     Taco selectedTaco = tacos.get(choice - 1);
                     customizeTaco(selectedTaco);

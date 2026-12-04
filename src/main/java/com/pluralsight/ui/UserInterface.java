@@ -29,6 +29,7 @@ public class UserInterface {
     boolean running = true;
 
     public void display() {
+        title();
         boolean running = true;
 
         while (running) {
@@ -59,8 +60,8 @@ public class UserInterface {
         while (running) {
             System.out.println("  \u001B[32m1) Add Taco            \u001B[32m2) Add Drink\u001B[0m");
             System.out.println("  \u001B[32m3) Add Chips & Salsa   \u001B[32m4) Checkout\u001B[0m");
-            System.out.println("  \u001B[32m5) Menu                \u001B[32m6) Edit Toppings\u001B[0m");
-            System.out.println("\u001B[31m0) Cancel Order\u001B[0m");
+            System.out.println("  \u001B[32m5) Signature Tacos     \u001B[32m6) Edit Toppings\u001B[0m");
+            System.out.println("  \u001B[31m0) Cancel Order\u001B[0m");
 
             String input = scanner.nextLine().trim();
 
@@ -88,7 +89,6 @@ public class UserInterface {
 
     public void addTaco(Scanner scanner) {
         //order.addItem.(Taco)
-
         while (true) {
             try {
 
@@ -205,7 +205,8 @@ public class UserInterface {
                 salseque = ynss.equalsIgnoreCase("yes");
 
 
-                //Creates Taco and adds extra meat and cheese to it (Threw Polymorphism)
+                //Creates Taco, Meat, and cheese object
+                // stored in the taco's List<Topping> through polymorphism.
                 Taco taco = new Taco("Taco", size, shell, salseque);
 
                 if (!cheese.equalsIgnoreCase("none")) {
@@ -220,6 +221,7 @@ public class UserInterface {
                 List<String> toppings = List.of("lettuce", "cilantro", "onions", "tomatoes","jalapenos","radishes","pico de gallo","guacamole","corn","lime wedges");
                 String topping;
                 while (true) {
+                    System.out.println("Current: " + taco.getToppings());
                     System.out.println("And what toppings would you like with that?" + toppings);
                     System.out.println("Type (done) if finished. Type (none) if plain");
                     topping = scanner.nextLine().trim();
@@ -349,6 +351,7 @@ public class UserInterface {
             //System.out.println(order.getOrderedItems());
             //goes threw the list of ordered items from menu items and prints each item one line at a time
             for (MenuItem item : order.getOrderedItems()) {
+                // %-18s displays a String left aligned in a minimum of 18 spaces and %6.2 string right aligned in min of 6 spaces with 2 decimal places
                 System.out.printf("| %-18s $%6.2f |%n", item.getName(), item.getPrice());
             }
             System.out.println("|----------------------------|");
@@ -505,6 +508,15 @@ public class UserInterface {
                 System.out.println("Please enter a valid number.");
             }
         }
+    }
+    public void title() {
+        System.out.println("\u001B[32m");
+        System.out.println("==========================================");
+        System.out.println("          C I N C O  D E  T A C O         ");
+        System.out.println("==========================================");
+        System.out.println("\u001B[31m       Fresh Tacos. Mostly Frozen.         ");
+        System.out.println("==========================================");
+        System.out.println("\u001B[0m");
     }
 
 }
